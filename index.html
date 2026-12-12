@@ -4,94 +4,147 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Калькулятор</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧮</text></svg>">
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; user-select: none; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
     min-height: 100vh;
-    display: flex; align-items: center; justify-content: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     background: #0a0a0f;
     font-family: 'Segoe UI', Arial, sans-serif;
-    padding: 20px;
+    overflow-x: hidden;
   }
   body::before {
-    content: "";
-    position: fixed; top: 20%; left: 50%;
-    width: 500px; height: 500px; transform: translateX(-50%);
-    background: radial-gradient(circle, rgba(140,60,255,.12), transparent 70%);
+    content: '';
+    position: fixed;
+    top: -20%; left: 50%;
+    width: 700px; height: 700px;
+    transform: translateX(-50%);
+    background: radial-gradient(circle, rgba(140,60,255,.18), transparent 70%);
     pointer-events: none;
+    animation: glowPulse 6s ease-in-out infinite;
+  }
+  @keyframes glowPulse {
+    0%, 100% { opacity: .7; }
+    50% { opacity: 1; }
   }
   .calculator {
+    position: relative;
     width: 320px;
-    background: #14141c;
-    border: 1px solid #2d2d44;
-    border-radius: 24px;
+    background: linear-gradient(160deg, #17121f, #0e0a14);
+    border: 1px solid rgba(168,85,247,.25);
+    border-radius: 22px;
     padding: 20px;
-    box-shadow: 0 20px 60px rgba(120,60,255,.15), 0 0 80px rgba(120,60,255,.08);
-    animation: appear .6s ease both;
+    box-shadow: 0 20px 60px rgba(0,0,0,.7), 0 0 40px rgba(140,60,255,.12);
+    animation: appear .7s ease both;
   }
   @keyframes appear {
-    from { opacity: 0; transform: translateY(25px) scale(.95); }
-    to   { opacity: 1; transform: none; }
+    from { opacity: 0; transform: translateY(24px) scale(.96); }
+    to { opacity: 1; transform: none; }
   }
   .screen {
-    background: linear-gradient(160deg, #1d1430, #241a3a);
-    border: 1px solid #6b3fd4;
+    background: linear-gradient(180deg, #1d1030, #140b22);
+    border: 1px solid rgba(168,85,247,.45);
     border-radius: 14px;
-    padding: 14px 16px;
+    padding: 16px;
     text-align: right;
     margin-bottom: 16px;
     min-height: 92px;
-    display: flex; flex-direction: column; justify-content: flex-end;
-    transition: box-shadow .25s;
-    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    transition: box-shadow .3s;
   }
-  .screen.flash { box-shadow: 0 0 25px rgba(167,110,255,.55); }
+  .screen.flash { animation: flash .35s ease; }
+  @keyframes flash {
+    0% { box-shadow: 0 0 0 rgba(196,120,255,0); }
+    40% { box-shadow: 0 0 26px rgba(196,120,255,.55); }
+    100% { box-shadow: 0 0 0 rgba(196,120,255,0); }
+  }
   .expr {
-    color: #9d8ec7; font-size: 15px; min-height: 20px;
-    white-space: nowrap; overflow-x: auto;
+    color: rgba(216,180,254,.75);
+    font-size: 17px;
+    min-height: 22px;
+    word-break: break-all;
   }
   .result {
-    color: #f2eaff; font-size: 34px; font-weight: 600;
-    white-space: nowrap; overflow-x: auto;
+    color: #f3eaff;
+    font-size: 34px;
+    font-weight: 600;
+    word-break: break-all;
+    line-height: 1.2;
   }
-  .buttons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; }
+  .result.preview { color: rgba(216,180,254,.5); font-size: 24px; font-weight: 400; }
+  .keys {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
   button {
-    border: none; border-radius: 12px;
+    border: none;
+    border-radius: 12px;
     padding: 14px 0;
-    font-size: 17px; font-weight: 600;
-    color: #f2eaff;
-    background: linear-gradient(160deg, #4b2a9d, #35206f);
+    font-size: 18px;
+    font-weight: 600;
+    color: #f5efff;
     cursor: pointer;
+    background: linear-gradient(180deg, #6d3bd8, #4c22a8);
+    box-shadow: 0 4px 12px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.18);
     transition: transform .08s, box-shadow .2s, filter .2s;
+    user-select: none;
   }
-  button:hover { filter: brightness(1.25); box-shadow: 0 0 14px rgba(140,80,255,.45); }
+  button:hover { filter: brightness(1.18); box-shadow: 0 4px 18px rgba(147,86,255,.4), inset 0 1px 0 rgba(255,255,255,.18); }
   button:active { transform: scale(.93); }
-  .clear  { background: linear-gradient(160deg, #b3202e, #7e1521); }
-  .fn     { background: linear-gradient(160deg, #3b2a7a, #2a1e58); }
-  .equals { background: linear-gradient(160deg, #b08cff, #8a5cf6); color: #17121f; }
+  .fn { background: linear-gradient(180deg, #5b35b0, #3d1f86); font-size: 16px; }
+  .clear { background: linear-gradient(180deg, #d43a4e, #a41f33); }
+  .equals { background: linear-gradient(180deg, #b57bff, #8a3cf0); box-shadow: 0 4px 16px rgba(160,90,255,.45), inset 0 1px 0 rgba(255,255,255,.25); }
   .history-toggle {
-    margin-top: 14px; width: 100%;
-    background: #221d33; font-size: 14px; padding: 10px 0;
+    width: 100%;
+    margin-top: 14px;
+    background: linear-gradient(180deg, #3a2a58, #2a1c44);
+    font-size: 15px;
+    border: 1px solid rgba(168,85,247,.25);
   }
-  .history { max-height: 0; overflow: hidden; transition: max-height .35s ease; }
-  .history.open { max-height: 240px; overflow-y: auto; }
-  .history ul { list-style: none; }
-  .history li {
-    background: #1b1726; border: 1px solid #2d2740;
-    border-radius: 10px; padding: 8px 12px; margin-top: 8px;
-    cursor: pointer; animation: slideIn .35s ease;
+  .history-panel {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height .4s ease, margin .4s ease;
   }
-  .history li:hover { border-color: #8a5cf6; }
-  .h-time { color: #6f648f; font-size: 11px; }
-  .h-text { color: #d8ccf5; font-size: 14px; margin-top: 3px; }
+  .history-panel.open { max-height: 260px; margin-top: 10px; }
+  .history-list {
+    list-style: none;
+    max-height: 210px;
+    overflow-y: auto;
+    background: rgba(20,11,34,.7);
+    border: 1px solid rgba(168,85,247,.2);
+    border-radius: 10px;
+    padding: 4px;
+  }
+  .history-list li {
+    padding: 8px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    animation: slideIn .35s ease both;
+    transition: background .15s;
+  }
+  .history-list li:hover { background: rgba(147,86,255,.15); }
   @keyframes slideIn {
-    from { opacity: 0; transform: translateX(-20px); }
-    to   { opacity: 1; transform: none; }
+    from { opacity: 0; transform: translateX(-14px); }
+    to { opacity: 1; transform: none; }
   }
+  .h-time { font-size: 11px; color: rgba(200,160,255,.55); }
+  .h-text { font-size: 14px; color: #e9dcff; word-break: break-all; }
   .h-clear {
-    width: 100%; margin-top: 8px;
-    background: transparent; border: 1px solid #4b2a9d;
-    font-size: 12px; padding: 7px 0; color: #9d8ec7;
+    width: 100%;
+    margin-top: 8px;
+    background: transparent;
+    border: 1px solid rgba(212,58,78,.5);
+    color: #ff9aa8;
+    font-size: 13px;
+    padding: 8px 0;
+    font-weight: 500;
   }
 </style>
 </head>
@@ -101,232 +154,347 @@
     <div class="expr" id="expr"></div>
     <div class="result" id="result">0</div>
   </div>
-  <div class="buttons">
+  <div class="keys">
     <button class="clear" data-act="clear">C</button>
-    <button class="fn" data-act="back">⌫</button>
-    <button data-act="char" data-val="(">(</button>
-    <button data-act="char" data-val=")">)</button>
-
-    <button data-act="char" data-val="7">7</button>
-    <button data-act="char" data-val="8">8</button>
-    <button data-act="char" data-val="9">9</button>
-    <button class="fn" data-act="char" data-val="/">÷</button>
-
-    <button data-act="char" data-val="4">4</button>
-    <button data-act="char" data-val="5">5</button>
-    <button data-act="char" data-val="6">6</button>
-    <button class="fn" data-act="char" data-val="*">×</button>
-
-    <button data-act="char" data-val="1">1</button>
-    <button data-act="char" data-val="2">2</button>
-    <button data-act="char" data-val="3">3</button>
-    <button class="fn" data-act="char" data-val="-">−</button>
-
-    <button data-act="char" data-val="0">0</button>
-    <button data-act="char" data-val=".">,</button>
-    <button class="fn" data-act="neg">±</button>
-    <button class="fn" data-act="char" data-val="+">+</button>
-
-    <button class="fn" data-act="char" data-val="√">√</button>
-    <button class="fn" data-act="char" data-val="**">xⁿ</button>
-    <button class="fn" data-act="char" data-val="%">%</button>
+    <button data-act="back">⌫</button>
+    <button data-val="(">(</button>
+    <button data-val=")">)</button>
+    <button data-val="7">7</button>
+    <button data-val="8">8</button>
+    <button data-val="9">9</button>
+    <button data-val="/">÷</button>
+    <button data-val="4">4</button>
+    <button data-val="5">5</button>
+    <button data-val="6">6</button>
+    <button data-val="*">×</button>
+    <button data-val="1">1</button>
+    <button data-val="2">2</button>
+    <button data-val="3">3</button>
+    <button data-val="-">−</button>
+    <button data-val="0">0</button>
+    <button data-val=".">.</button>
+    <button data-act="sign">±</button>
+    <button data-val="+">+</button>
+    <button data-val="√">√</button>
+    <button data-val="**">xⁿ</button>
+    <button data-val="%">%</button>
     <button class="equals" data-act="equals">=</button>
   </div>
-
   <button class="history-toggle" data-act="history">История ▾</button>
-  <div class="history" id="historyPanel">
-    <ul id="historyList"></ul>
+  <div class="history-panel" id="historyPanel">
+    <ul class="history-list" id="historyList"></ul>
     <button class="h-clear" data-act="clearHistory">Очистить историю</button>
   </div>
 </div>
 
 <script>
-(function () {
-  "use strict";
+var current = '';          // текущее выражение (внутренний вид: * / ** % √)
+var justEvaluated = false; // true сразу после нажатия =
+var exprEl = document.getElementById('expr');
+var resultEl = document.getElementById('result');
+var screenEl = document.getElementById('screen');
+var panelEl = document.getElementById('historyPanel');
+var listEl = document.getElementById('historyList');
+var HISTORY_KEY = 'calc_history_v2';
 
-  var exprEl = document.getElementById("expr");
-  var resEl = document.getElementById("result");
-  var screenEl = document.getElementById("screen");
-  var historyPanel = document.getElementById("historyPanel");
-  var historyList = document.getElementById("historyList");
+/* ---------- вычисление выражения ---------- */
 
-  var expr = "";             // текущее выражение
-  var justEvaluated = false; // только что нажали "="
-
-  // ---------- История ----------
-  function loadHistory() {
-    try { return JSON.parse(localStorage.getItem("calc_history") || "[]"); }
-    catch (e) { return []; }
-  }
-  function saveHistory(list) {
-    try { localStorage.setItem("calc_history", JSON.stringify(list)); } catch (e) {}
-  }
-  function renderHistory() {
-    historyList.innerHTML = "";
-    loadHistory().forEach(function (item) {
-      var li = document.createElement("li");
-      var t = document.createElement("div");
-      t.className = "h-time";
-      t.textContent = item.time;
-      var x = document.createElement("div");
-      x.className = "h-text";
-      x.textContent = item.expr + " = " + item.res;
-      li.appendChild(t);
-      li.appendChild(x);
-      li.addEventListener("click", function () {
-        expr = String(item.res);
-        justEvaluated = true;
-        updateScreen();
-      });
-      historyList.appendChild(li);
-    });
-  }
-  function addHistory(expression, result) {
-    // принимаем только готовые непустые строки — undefined сюда не попадёт
-    expression = String(expression);
-    result = String(result);
-    if (!expression || !result || result === "undefined") return;
-    var now = new Date();
-    var time = ("0" + now.getHours()).slice(-2) + ":" +
-               ("0" + now.getMinutes()).slice(-2) + ":" +
-               ("0" + now.getSeconds()).slice(-2);
-    var list = loadHistory();
-    list.unshift({ time: time, expr: expression, res: result });
-    if (list.length > 30) list.length = 30;
-    saveHistory(list);
-    renderHistory();
-  }
-
-  // ---------- Экран ----------
-  function updateScreen() {
-    exprEl.textContent = expr;
-    var preview = safePreview(expr);
-    resEl.textContent = (preview === null) ? (expr ? "…" : "0") : preview;
-  }
-  function formatNum(v) {
-    return String(Math.round(v * 1e10) / 1e10);
-  }
-  function safePreview(text) {
-    var js = toJs(text);
-    if (js === null) return null;
-    try {
-      var val = Function('"use strict"; return (' + js + ")")();
-      if (typeof val !== "number" || !isFinite(val)) return null;
-      return formatNum(val);
-    } catch (e) { return null; }
-  }
-
-  // Перевод выражения в JS: √ -> Math.sqrt, % -> /100
-  function toJs(text) {
-    if (!text) return null;
-    // проверку символов делаем ДО замены корня, иначе Math.sqrt браковался
-    if (/[^0-9+\-*/(). %√]/.test(text)) return null;
-    var t = text
-      .replace(/√(\d+\.?\d*)/g, "Math.sqrt($1)") // √9 -> Math.sqrt(9)
-      .replace(/√/g, "Math.sqrt");               // √( -> Math.sqrt(
-    t = t.replace(/%/g, "/100");
-    return t;
-  }
-
-  // ---------- Действия ----------
-  function appendChar(ch) {
-    if (justEvaluated) {
-      if (/[+\-*/]/.test(ch) || ch === "**") {
-        // продолжаем счёт от результата
-        expr = (resEl.textContent && resEl.textContent !== "0") ? resEl.textContent : "";
-      } else {
-        expr = "";
-      }
-      justEvaluated = false;
+function tokenize(s) {
+  var tokens = [], i = 0;
+  while (i < s.length) {
+    var c = s[i];
+    if (c === ' ') { i++; continue; }
+    if ((c >= '0' && c <= '9') || c === '.') {
+      var j = i;
+      while (j < s.length && ((s[j] >= '0' && s[j] <= '9') || s[j] === '.')) j++;
+      var num = s.slice(i, j);
+      if ((num.match(/\./g) || []).length > 1) throw new Error('bad number');
+      tokens.push({ type: 'num', value: parseFloat(num) });
+      i = j;
+    } else if (s.startsWith('**', i)) {
+      tokens.push({ type: 'op', value: '**' }); i += 2;
+    } else if ('+-*/()%'.indexOf(c) !== -1) {
+      tokens.push({ type: 'op', value: c }); i++;
+    } else if (c === '√') {
+      tokens.push({ type: 'sqrt' }); i++;
+    } else {
+      throw new Error('bad char');
     }
-    if (ch === ",") ch = ".";
-    if (ch === ".") {
-      var tail = (expr.match(/[0-9.]*$/) || [""])[0];
-      if (tail.indexOf(".") !== -1) return;
-      if (tail === "") ch = "0.";
+  }
+  return tokens;
+}
+
+function Parser(tokens) { this.t = tokens; this.i = 0; }
+Parser.prototype.peek = function() {
+  return this.i < this.t.length ? this.t[this.i] : null;
+};
+Parser.prototype.expr = function() {
+  var v = this.term();
+  while (this.peek() && this.peek().type === 'op' && (this.peek().value === '+' || this.peek().value === '-')) {
+    var op = this.t[this.i].value; this.i++;
+    var r = this.term();
+    v = (op === '+') ? v + r : v - r;
+  }
+  return v;
+};
+Parser.prototype.term = function() {
+  var v = this.unary();
+  while (this.peek() && this.peek().type === 'op' && (this.peek().value === '*' || this.peek().value === '/')) {
+    var op = this.t[this.i].value; this.i++;
+    var r = this.unary();
+    if (op === '*') v = v * r;
+    else {
+      if (r === 0) throw new Error('division by zero');
+      v = v / r;
     }
-    expr += ch;
-    updateScreen();
   }
-
-  function negate() {
-    if (justEvaluated) { expr = resEl.textContent; justEvaluated = false; }
-    if (!expr) return;
-    var m = expr.match(/(\d+\.?\d*)$/);
-    if (!m) return;
-    var start = expr.length - m[1].length;
-    if (start > 0 && expr[start - 1] === "-") {
-      expr = expr.slice(0, start - 1) + m[1];
-    } else if (start === 0 || "+*/(".indexOf(expr[start - 1]) !== -1) {
-      expr = expr.slice(0, start) + "-" + m[1];
-    }
-    updateScreen();
+  return v;
+};
+Parser.prototype.unary = function() {
+  var p = this.peek();
+  if (p && p.type === 'op' && p.value === '-') { this.i++; return -this.unary(); }
+  if (p && p.type === 'op' && p.value === '+') { this.i++; return this.unary(); }
+  if (p && p.type === 'sqrt') {
+    this.i++;
+    var a = this.unary();
+    if (a < 0) throw new Error('sqrt of negative');
+    return Math.sqrt(a);
   }
-
-  function backspace() {
-    if (justEvaluated) { justEvaluated = false; expr = ""; }
-    else expr = expr.slice(0, -1);
-    updateScreen();
+  return this.power();
+};
+Parser.prototype.power = function() {
+  var base = this.postfix();
+  if (this.peek() && this.peek().type === 'op' && this.peek().value === '**') {
+    this.i++;
+    return Math.pow(base, this.unary());
   }
+  return base;
+};
+Parser.prototype.postfix = function() {
+  var v = this.primary();
+  while (this.peek() && this.peek().type === 'op' && this.peek().value === '%') {
+    this.i++;
+    v = v / 100;
+  }
+  return v;
+};
+Parser.prototype.primary = function() {
+  var p = this.peek();
+  if (!p) throw new Error('unexpected end');
+  if (p.type === 'num') { this.i++; return p.value; }
+  if (p.type === 'op' && p.value === '(') {
+    this.i++;
+    var v = this.expr();
+    var cl = this.peek();
+    if (!cl || cl.type !== 'op' || cl.value !== ')') throw new Error('no closing bracket');
+    this.i++;
+    return v;
+  }
+  throw new Error('unexpected token');
+};
 
-  function clearAll() {
-    expr = "";
+function evaluate(exprStr) {
+  if (!exprStr.trim()) throw new Error('empty');
+  var tokens = tokenize(exprStr);
+  var parser = new Parser(tokens);
+  var value = parser.expr();
+  if (parser.peek()) throw new Error('extra tokens');
+  if (!isFinite(value) || isNaN(value)) throw new Error('not finite');
+  var rounded = Math.round(value * 1e10) / 1e10;
+  return String(Object.is(rounded, -0) ? 0 : rounded);
+}
+
+function pretty(s) {
+  return s.replace(/\*\*/g, '^').replace(/\*/g, '×').replace(/\//g, '÷');
+}
+
+/* ---------- экран ---------- */
+
+function updatePreview() {
+  if (!current) { renderPlain('0'); return; }
+  var hasOp = /[-+*/%]|√|\*\*/.test(current);
+  if (!hasOp) { renderPlain('0'); return; }
+  try {
+    var r = evaluate(current);
+    resultEl.textContent = r;
+    resultEl.classList.add('preview');
+  } catch (e) {
+    /* незавершённое выражение — просто не показываем предпросмотр */
+    resultEl.textContent = '';
+    resultEl.classList.add('preview');
+  }
+  exprEl.textContent = pretty(current);
+}
+
+function renderPlain(text) {
+  exprEl.textContent = pretty(current);
+  resultEl.textContent = text;
+  resultEl.classList.remove('preview');
+}
+
+function flashScreen() {
+  screenEl.classList.remove('flash');
+  void screenEl.offsetWidth; /* перезапуск анимации */
+  screenEl.classList.add('flash');
+}
+
+/* ---------- ввод ---------- */
+
+function appendChar(ch) {
+  if (justEvaluated) {
+    /* после равно: цифра начинает новый пример, оператор продолжает счёт */
+    if (/[0-9.]/.test(ch)) current = '';
     justEvaluated = false;
-    updateScreen();
   }
+  current += ch;
+  updatePreview();
+}
 
-  function equals() {
-    if (!expr) return;
-    var js = toJs(expr);
-    if (js === null) { resEl.textContent = "Ошибка"; flash(); return; }
-    try {
-      var val = Function('"use strict"; return (' + js + ")")();
-      if (typeof val !== "number" || !isFinite(val)) throw new Error("bad");
-      var shown = formatNum(val);
-      addHistory(expr, shown);   // 1) история — уже с готовыми строками
-      resEl.textContent = shown; // 2) экран
-      expr = shown;              // 3) продолжение счёта от результата
-      justEvaluated = true;
-      flash();
-    } catch (e) {
-      resEl.textContent = "Ошибка";
-      flash();
-    }
+function clearAll() {
+  current = '';
+  justEvaluated = false;
+  renderPlain('0');
+}
+
+function backspace() {
+  if (justEvaluated) { justEvaluated = false; }
+  if (current.endsWith('**')) current = current.slice(0, -2);
+  else current = current.slice(0, -1);
+  if (!current) { renderPlain('0'); return; }
+  updatePreview();
+}
+
+function toggleSign() {
+  if (!current) { current = '-'; updatePreview(); return; }
+  var m = current.match(/(\d*\.?\d+)$/);
+  if (!m) return;
+  var numStart = current.length - m[1].length;
+  var before = current.slice(0, numStart);
+  if (before.endsWith('-')) {
+    /* минус уже есть: убираем его */
+    current = current.slice(0, numStart - 1) + m[1];
+  } else if (before === '' || '+-*/(√'.indexOf(before.slice(-1)) !== -1) {
+    current = before + '-' + m[1];
+  } else {
+    /* число в середине выражения — оборачиваем в скобки */
+    current = before + '(-' + m[1] + ')';
   }
+  updatePreview();
+}
 
-  function flash() {
-    screenEl.classList.add("flash");
-    setTimeout(function () { screenEl.classList.remove("flash"); }, 250);
+function doEquals() {
+  var exprStr = current.trim();
+  if (!exprStr) return;
+  var res;
+  try {
+    res = evaluate(exprStr);
+  } catch (e) {
+    resultEl.textContent = 'Ошибка';
+    resultEl.classList.remove('preview');
+    exprEl.textContent = pretty(current);
+    flashScreen();
+    return;
   }
+  addHistory(exprStr, res);
+  current = res;
+  justEvaluated = true;
+  exprEl.textContent = pretty(exprStr);
+  resultEl.textContent = res;
+  resultEl.classList.remove('preview');
+  flashScreen();
+}
 
-  // ---------- Клики ----------
-  document.querySelectorAll("button").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var act = btn.dataset.act;
-      if (act === "char") appendChar(btn.dataset.val);
-      else if (act === "equals") equals();
-      else if (act === "clear") clearAll();
-      else if (act === "back") backspace();
-      else if (act === "neg") negate();
-      else if (act === "history") historyPanel.classList.toggle("open");
-      else if (act === "clearHistory") { saveHistory([]); renderHistory(); }
-    });
-  });
+/* ---------- история ---------- */
 
-  // ---------- Клавиатура ----------
-  document.addEventListener("keydown", function (e) {
-    var k = e.key;
-    if (k >= "0" && k <= "9") appendChar(k);
-    else if (k === "+" || k === "-" || k === "*" || k === "/" || k === "(" || k === ")") appendChar(k);
-    else if (k === "." || k === ",") appendChar(".");
-    else if (k === "=" || k === "Enter") { e.preventDefault(); equals(); }
-    else if (k === "Backspace") { e.preventDefault(); backspace(); }
-    else if (k === "Escape") clearAll();
-  });
+function loadHistory() {
+  try {
+    var raw = localStorage.getItem(HISTORY_KEY);
+    var arr = raw ? JSON.parse(raw) : [];
+    return Array.isArray(arr) ? arr.filter(function(it) {
+      return it && typeof it.expr === 'string' && typeof it.result === 'string';
+    }) : [];
+  } catch (e) { return []; }
+}
 
+function saveHistory(arr) {
+  try { localStorage.setItem(HISTORY_KEY, JSON.stringify(arr)); } catch (e) {}
+}
+
+function addHistory(expr, result) {
+  if (!expr || !result) return;
+  var arr = loadHistory();
+  var now = new Date();
+  var hh = ('0' + now.getHours()).slice(-2);
+  var mm = ('0' + now.getMinutes()).slice(-2);
+  arr.unshift({ expr: expr, result: result, time: hh + ':' + mm });
+  if (arr.length > 30) arr = arr.slice(0, 30);
+  saveHistory(arr);
   renderHistory();
-  updateScreen();
-})();
+}
+
+function renderHistory() {
+  var arr = loadHistory();
+  listEl.innerHTML = '';
+  arr.forEach(function(item) {
+    var li = document.createElement('li');
+    var t = document.createElement('div');
+    t.className = 'h-time';
+    t.textContent = item.time;
+    var txt = document.createElement('div');
+    txt.className = 'h-text';
+    txt.textContent = pretty(item.expr) + ' = ' + item.result;
+    li.appendChild(t);
+    li.appendChild(txt);
+    li.addEventListener('click', function() {
+      current = item.result;
+      justEvaluated = true;
+      exprEl.textContent = pretty(item.expr);
+      resultEl.textContent = item.result;
+      resultEl.classList.remove('preview');
+    });
+    listEl.appendChild(li);
+  });
+}
+
+function clearHistory() {
+  saveHistory([]);
+  renderHistory();
+}
+
+/* ---------- обработчики ---------- */
+
+document.querySelectorAll('.keys button').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    var val = btn.getAttribute('data-val');
+    var act = btn.getAttribute('data-act');
+    if (val) appendChar(val);
+    else if (act === 'clear') clearAll();
+    else if (act === 'back') backspace();
+    else if (act === 'sign') toggleSign();
+    else if (act === 'equals') doEquals();
+  });
+});
+
+document.querySelector('[data-act="history"]').addEventListener('click', function() {
+  panelEl.classList.toggle('open');
+  this.textContent = panelEl.classList.contains('open') ? 'История ▴' : 'История ▾';
+});
+
+document.querySelector('[data-act="clearHistory"]').addEventListener('click', clearHistory);
+
+document.addEventListener('keydown', function(e) {
+  var k = e.key;
+  if (k === 'Enter' || k === '=') { e.preventDefault(); doEquals(); }
+  else if (k === 'Backspace') { e.preventDefault(); backspace(); }
+  else if (k === 'Escape' || k === 'c' || k === 'C') { e.preventDefault(); clearAll(); }
+  else if (k === ',') { appendChar('.'); }
+  else if (k === 'x' || k === 'X' || k === 'х' || k === 'Х') { appendChar('*'); }
+  else if ('0123456789.+-*/()%'.indexOf(k) !== -1 && k.length === 1) { appendChar(k); }
+  else if (k === '(' || k === ')') { appendChar(k); }
+});
+
+renderHistory();
+renderPlain('0');
 </script>
 </body>
 </html>
